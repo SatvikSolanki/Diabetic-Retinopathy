@@ -1,0 +1,359 @@
+@use "@coreui/coreui/scss/coreui" as * with (
+  $enable-deprecation-messages: false,
+  $primary: #0f6b6e,
+  $info: #0b6fa4,
+  $success: #157347,
+  $warning: #b45309,
+  $danger: #b91c1c,
+);
+@use "vendors/simplebar";
+
+// Clinical Design Tokens (inspired by Jane / SimplePractice / OpenEMR)
+:root {
+  --cui-body-font-size: 1rem;
+  --cui-body-line-height: 1.55;
+  --cui-primary: #0f6b6e;
+  --cui-primary-rgb: 15, 107, 110;
+  --cui-link-color: #0f6b6e;
+  --cui-link-hover-color: #0b5254;
+  --clinical-bg: #f4f7f8;
+  --clinical-surface: #ffffff;
+  --clinical-border: #d5dfe4;
+  --clinical-ink: #1a2730;
+  --clinical-muted: #4b5e6b;
+  --clinical-teal-soft: #e6f3f3;
+}
+
+body {
+  background-color: var(--clinical-bg);
+  color: var(--clinical-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+}
+
+.wrapper {
+  width: 100%;
+  padding-inline: var(--cui-sidebar-occupy-start, 0) var(--cui-sidebar-occupy-end, 0);
+  will-change: auto;
+  @include transition(padding .15s);
+}
+
+.header > .container-fluid,
+.sidebar-header {
+  min-height: calc(4rem + 1px);
+}
+
+.sidebar {
+  --cui-sidebar-bg: #152a30;
+  --cui-sidebar-nav-link-color: rgba(255, 255, 255, 0.85);
+  --cui-sidebar-nav-link-hover-bg: rgba(255, 255, 255, 0.08);
+  --cui-sidebar-nav-link-active-bg: #0f6b6e;
+  --cui-sidebar-nav-link-active-color: #ffffff;
+  --cui-sidebar-nav-link-icon-color: rgba(255, 255, 255, 0.78);
+}
+
+.sidebar-nav .nav-link {
+  min-height: 48px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  border-radius: 6px;
+  margin: 2px 8px;
+}
+
+.sidebar-toggler {
+  margin-inline-start: auto;
+}
+
+.sidebar-narrow,
+.sidebar-narrow-unfoldable:not(:hover) {
+  .sidebar-toggler {
+    margin-inline-end: auto;
+  }
+}
+
+.header > .container-fluid + .container-fluid {
+  min-height: 2.75rem;
+}
+
+.footer {
+  min-height: calc(3rem + 1px);
+  font-size: 0.875rem;
+}
+
+// Clinical surface styling — flat, crisp borders, high contrast
+.clinical-card {
+  background-color: var(--clinical-surface);
+  border: 1px solid var(--clinical-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(26, 39, 48, 0.04);
+}
+
+.clinical-card .card-header {
+  background-color: #f9fbfc;
+  border-bottom: 1px solid var(--clinical-border);
+  padding: 0.9rem 1.25rem;
+  font-weight: 600;
+}
+
+// Tablet-friendly large touch targets (>= 48px)
+.btn-tablet {
+  min-height: 48px;
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-tablet-lg {
+  min-height: 54px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.form-control-tablet,
+.form-select-tablet {
+  min-height: 48px;
+  font-size: 1.02rem;
+  border-color: #b9c7cf;
+}
+
+.form-control-tablet:focus,
+.form-select-tablet:focus {
+  border-color: #0f6b6e;
+  box-shadow: 0 0 0 0.2rem rgba(15, 107, 110, 0.2);
+}
+
+// Fundus Drag & Drop Zone
+.fundus-dropzone {
+  border: 2px dashed #7a99a3;
+  border-radius: 10px;
+  background-color: #f8fbfb;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.fundus-dropzone:hover,
+.fundus-dropzone:focus-visible {
+  border-color: #0f6b6e;
+  background-color: #edf6f6;
+  outline: none;
+}
+
+.fundus-dropzone.is-drag-active {
+  border-color: #0f6b6e;
+  border-style: solid;
+  background-color: #e2f2f2;
+}
+
+.fundus-preview-frame {
+  background-color: #0e161a;
+  border-radius: 8px;
+  border: 1px solid #2b3e47;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  max-height: 440px;
+  position: relative;
+}
+
+.fundus-preview-frame img {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+}
+
+// Grad-CAM Interactive Viewer
+.gradcam-viewport {
+  background-color: #0c1317;
+  border: 1px solid #2c3e48;
+  border-radius: 8px;
+  overflow: auto;
+  min-height: 340px;
+  max-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0.75rem;
+}
+
+.gradcam-stack {
+  position: relative;
+  display: inline-block;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+}
+
+.gradcam-stack img {
+  display: block;
+  max-height: 430px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.gradcam-overlay-img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+// 5-Stage DR Severity Scale
+.dr-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .dr-scale-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dr-scale-step {
+  border: 2px solid #d5dfe4;
+  border-radius: 8px;
+  padding: 0.65rem 0.6rem;
+  background-color: #f9fbfc;
+  color: #394b56;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.dr-scale-step.is-active {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+// Clinical table density
+.clinical-table th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--clinical-muted);
+  background-color: #f4f7f8;
+  border-bottom-width: 2px;
+  padding-block: 0.85rem;
+}
+
+.clinical-table td {
+  vertical-align: middle;
+  padding-block: 0.9rem;
+  font-size: 0.97rem;
+}
+
+.clinical-checklist-box {
+  background-color: var(--clinical-teal-soft);
+  color: var(--clinical-ink);
+}
+
+.clinical-toggle-inactive {
+  background-color: #ffffff;
+  color: #1a2730;
+  border-color: #b9c7cf;
+}
+
+.clinical-toggle-inactive:hover {
+  background-color: #edf4f4;
+  color: #0f6b6e;
+  border-color: #0f6b6e;
+}
+
+// Dark mode overrides (keeps clinical contrast clean)
+@include color-mode(dark) {
+  body {
+    background-color: var(--cui-dark-bg-subtle);
+    color: var(--cui-body-color);
+  }
+
+  .clinical-card {
+    background-color: var(--cui-body-bg);
+    border-color: var(--cui-border-color);
+  }
+
+  .clinical-card .card-header {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: var(--cui-border-color);
+  }
+
+  .clinical-checklist-box {
+    background-color: rgba(15, 107, 110, 0.2);
+    color: #e6f0f2;
+    border-color: rgba(45, 165, 169, 0.35) !important;
+  }
+
+  .clinical-toggle-inactive {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #e2eaee;
+    border-color: #4d626e;
+  }
+
+  .clinical-toggle-inactive:hover {
+    background-color: rgba(15, 107, 110, 0.24);
+    color: #ffffff;
+    border-color: #2aa3a7;
+  }
+
+  .btn-outline-secondary {
+    color: #dbe4e8;
+    border-color: #607582;
+  }
+
+  .btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .btn-outline-danger {
+    color: #fca5a5;
+    border-color: #ef4444;
+  }
+
+  .fundus-dropzone {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: #4f6b75;
+  }
+
+  .fundus-dropzone:hover,
+  .fundus-dropzone.is-drag-active {
+    background-color: rgba(15, 107, 110, 0.18);
+  }
+
+  .dr-scale-step {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: var(--cui-border-color);
+    color: var(--cui-body-color);
+  }
+
+  .clinical-table th {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--cui-secondary-color);
+  }
+
+  .footer {
+    --cui-footer-bg: var(--cui-body-bg);
+  }
+}
